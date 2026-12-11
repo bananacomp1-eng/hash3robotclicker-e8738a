@@ -1,0 +1,65 @@
+name: Fast Android APK Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: 'Version tag (e.g. v1.0.1)'
+        required: false
+        default: 'v1.0.0'
+
+concurrency:
+  group: apk-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Gradle Cache
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Ensure Gradle Wrapper is Executable
+        run: chmod +x ./gradlew
+
+      - name: Build APK Fast (Parallel + Build Cache)
+        run: ./gradlew assembleDebug --parallel --build-cache --offline || ./gradlew assembleDebug --parallel --build-cache
+
+      - name: Rename APK with Version Tag
+        id: apk_info
+        run: |
+          TAG_NAME="${{ github.ref_name }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG_NAME="${{ github.event.inputs.version_tag }}"
+          fi
+          APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
+          APK_OUT="app/build/outputs/apk/debug/app-${TAG_NAME}.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_path=${APK_OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Versioned GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.apk_info.outputs.tag_name }}
+          files: ${{ steps.apk_info.outputs.apk_path }}
+          make_latest: true
+          generate_release_notes: true
