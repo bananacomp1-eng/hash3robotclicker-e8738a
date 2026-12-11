@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background">
+    <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:background="@color/surface" app:logo="@drawable/ic_robot" app:title="@string/app_name" app:titleTextColor="@color/on_surface" app:subtitle="@string/local_edition" app:subtitleTextColor="@color/primary" />
+    <androidx.core.widget.NestedScrollView android:id="@+id/content_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView android:id="@+id/section_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:textAppearance="@style/TextAppearance.Hash3.Heading" />
+            <TextView android:id="@+id/section_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.Hash3.Body" />
+            <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/dashboard_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:indeterminate="true" android:contentDescription="@string/dashboard_loading" />
+            <LinearLayout android:id="@+id/dashboard_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/workspace_load_error" android:textAppearance="@style/TextAppearance.Hash3.Body" android:accessibilityLiveRegion="polite" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/dashboard_retry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/workspace_retry" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/dashboard_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottom_navigation" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="80dp" android:background="@color/surface" app:elevation="0dp" app:itemActiveIndicatorStyle="@style/Widget.Hash3.NavigationIndicator" app:itemIconTint="@color/navigation_item" app:itemTextColor="@color/navigation_item" app:labelVisibilityMode="labeled" app:menu="@menu/main_navigation" />
+</LinearLayout>

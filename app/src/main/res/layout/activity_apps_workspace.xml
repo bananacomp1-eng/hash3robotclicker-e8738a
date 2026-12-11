@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/apps_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/apps_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@color/surface" app:title="@string/apps_title" app:subtitle="@string/apps_workspace_subtitle" app:titleTextColor="@color/on_surface" app:subtitleTextColor="@color/on_surface_variant" app:navigationIcon="@drawable/ic_arrow_back" app:navigationIconTint="@color/on_surface" app:navigationContentDescription="@string/apps_return" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/apps_library_title" android:textAppearance="@style/TextAppearance.Hash3.Heading" android:accessibilityHeading="true" />
+            <TextView android:id="@+id/apps_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.Hash3.Label" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" app:cardCornerRadius="20dp" app:cardBackgroundColor="@color/surface_variant" app:strokeWidth="0dp" app:cardElevation="0dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:text="@string/apps_limitations" android:textAppearance="@style/TextAppearance.Hash3.Body" />
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:id="@+id/apps_add" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:minHeight="56dp" android:text="@string/apps_add" app:icon="@drawable/ic_apps" />
+            <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/apps_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:indeterminate="true" android:contentDescription="@string/apps_loading" />
+            <LinearLayout android:id="@+id/apps_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="16dp" android:text="@string/workspace_load_error" android:textAppearance="@style/TextAppearance.Hash3.Body" android:accessibilityLiveRegion="polite" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/apps_retry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/workspace_retry" />
+            </LinearLayout>
+            <TextView android:id="@+id/apps_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="@string/apps_empty" android:textAppearance="@style/TextAppearance.Hash3.Body" />
+            <LinearLayout android:id="@+id/apps_cards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

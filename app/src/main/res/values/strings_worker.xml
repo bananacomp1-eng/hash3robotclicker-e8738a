@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="worker_title">Worker</string>
+    <string name="worker_open">Create and manage tasks</string>
+    <string name="worker_open_chat">Open questions and resume controls</string>
+    <string name="worker_service_name">Hash3 approved-action worker</string>
+    <string name="worker_service_description">Reads the visible screen locally and performs only your approved structured actions after you tap Start. Runs one task at a time. Pauses when detected security checks or sensitive actions require you. No AI backend, arbitrary app cloning, gambling automation or security bypassing. Disable this service in Accessibility settings at any time.</string>
+    <string name="worker_intro">Build an exact action sequence, review it, then start one task. Descriptions record your intent; this local version does not interpret arbitrary instructions using AI.</string>
+    <string name="worker_chat_intro">Review requests, complete required input directly in the destination, then acknowledge here. Resuming and starting are separate decisions. Never put passwords or verification codes in tasks or Chat.</string>
+    <string name="worker_connected">Accessibility connected</string>
+    <string name="worker_disconnected">Accessibility not connected</string>
+    <string name="worker_setup_title">Worker consent and security</string>
+    <string name="worker_consent_body">Hash3 can read visible text and accessibility labels and click or scroll in your chosen visible app. No screen content is uploaded or saved. Task descriptions, step labels, questions and action history are saved locally; do not include secrets.
+
+Only explicitly approved actions run after a separate Start request. Detection uses conservative English keywords and password-field metadata. It may pause unnecessarily or miss an unfamiliar check; it is not an infallible security detector. Review tasks and supervise unfamiliar destinations. No credential entry, betting, financial submission, CAPTCHA or verification bypassing is supported.
+
+You can stop in Worker, or disable the service in Android Accessibility settings. Revoking in-app consent prevents new starts; stop any running task separately. Consent is optional; browsing and app shortcuts work without it.</string>
+    <string name="worker_consent">I understand</string>
+    <string name="worker_revoke">Revoke new-start consent</string>
+    <string name="worker_security_preferences">Device-local security</string>
+    <string name="worker_require_unlock">Require device credential before every Start</string>
+    <string name="worker_open_settings">Save and open Accessibility settings</string>
+    <string name="worker_notifications">Optional task notifications</string>
+    <string name="worker_notifications_body">Allow private task-status alerts when work pauses or completes. Notifications do not contain screen text, account details or task descriptions. If you decline, all requests and states remain available in Worker and Chat.</string>
+    <string name="worker_notifications_allowed">Task notifications allowed.</string>
+    <string name="worker_notifications_denied">Notifications declined. Check Worker and Chat for updates.</string>
+    <string name="worker_continue">Continue</string>
+    <string name="worker_notification_channel">Worker status</string>
+    <string name="worker_notification_description">Manual review and completion alerts for approved local tasks.</string>
+    <string name="worker_paused_title">Worker paused</string>
+    <string name="worker_paused_notification">Your input is needed. Open Worker to review or stop.</string>
+    <string name="worker_completed_title">Approved steps completed</string>
+    <string name="worker_completed_notification">Review local action history. No external outcome is guaranteed.</string>
+    <string name="worker_new_task">Create a structured task</string>
+    <string name="worker_task_title">Task title</string>
+    <string name="worker_task_description">Describe your intent — no secrets</string>
+    <string name="worker_description_note">This description is documentation, not an executable AI plan. Use explicit steps below. Answer surveys truthfully yourself; never automate eligibility or account-rule bypassing.</string>
+    <string name="worker_target">Saved destination</string>
+    <string name="worker_profile_target">Web profile: %1$s</string>
+    <string name="worker_app_target">Android app: %1$s</string>
+    <string name="worker_no_targets">Add a Browser profile or Apps shortcut first</string>
+    <string name="worker_action">Step action</string>
+    <string name="worker_step_label">Exact click label or manual instruction</string>
+    <string name="worker_wait_hint">Wait duration in milliseconds</string>
+    <string name="worker_step_help">Clicks require one unambiguous exact visible label. Scrolls require one scrollable area. Wait uses 100–60000 ms. Navigation ignores label and duration. Manual input always pauses. Sensitive submissions must be performed manually.</string>
+    <string name="worker_add_step">Add step</string>
+    <string name="worker_clear_steps">Clear unsaved steps</string>
+    <string name="worker_save_draft">Save draft for review</string>
+    <string name="worker_steps_empty">No steps added.</string>
+    <string name="worker_invalid_step">Use a click label of 1–200 characters, a manual instruction of 1–500 characters, or a wait of 100–60000 ms. Maximum 100 steps.</string>
+    <string name="worker_draft_missing">Select a saved destination and add at least one explicit step.</string>
+    <string name="worker_draft_saved">Draft saved. Review and approve before execution.</string>
+    <string name="worker_records">Tasks and requests</string>
+    <string name="worker_tasks_empty">No tasks yet. Add explicit steps, save a draft and review it before approval.</string>
+    <string name="worker_review">Review</string>
+    <string name="worker_approve">Approve sequence</string>
+    <string name="worker_approval_title">Approve these exact steps?</string>
+    <string name="worker_approval_body">Approval queues only the saved structured sequence, not the description. Run next approved task starts the oldest queued task, one at a time. Ensure your destination permits these actions. Security checks, credentials, surveys, sensitive submissions and financial actions must be handled manually.</string>
+    <string name="worker_run">Run</string>
+    <string name="worker_run_next">Run next approved task</string>
+    <string name="worker_start">Start one task</string>
+    <string name="worker_start_body">Start the oldest approved queued task? Hash3 will bring its destination to the foreground and act only there. Keep the screen unlocked and supervise the task. Switching apps pauses assistance. Return to Worker to pause or stop. No additional queued task starts automatically.</string>
+    <string name="worker_no_queue">No queued task. Review a draft and approve its sequence first.</string>
+    <string name="worker_start_requested">Start requested. The destination will open if the worker is ready.</string>
+    <string name="worker_busy">Worker is busy, still connecting, or unavailable. Check task status and try again.</string>
+    <string name="worker_unlock_title">Authorize a local worker start</string>
+    <string name="worker_unlock_body">Use your Android device credential. Hash3 never receives or stores it.</string>
+    <string name="worker_unlock_cancelled">Device authorization cancelled. No new task was started.</string>
+    <string name="worker_no_device_lock">Set an Android screen lock before using the device-credential preference.</string>
+    <string name="worker_pause">Pause task</string>
+    <string name="worker_stop">Stop task</string>
+    <string name="worker_stop_body">Cancel remaining actions? An action already dispatched cannot be undone. Check the destination before starting another task.</string>
+    <string name="worker_resume">Approve resumption</string>
+    <string name="worker_resume_body">Check the destination for actions that may already have happened. An interrupted step will be retried after a new Start request. Do not resume if retrying could duplicate a submission; stop the task instead. Resuming queues the task but does not start it.</string>
+    <string name="worker_ready_resume">Requests acknowledged. Review the destination and explicitly approve resumption; then Start separately.</string>
+    <string name="worker_question">Review question</string>
+    <string name="worker_acknowledge">I completed the manual review</string>
+    <string name="worker_acknowledge_note">Enter required information only in the destination app or website. Acknowledgement is your statement, not automatic verification. It does not restart the worker. Only an explicit Manual input step is advanced by this acknowledgement. Other interrupted steps require review before retry.</string>
+    <string name="worker_manual_prompt">Complete this step directly in the destination: %1$s. Never enter account secrets in Hash3.</string>
+    <string name="worker_user_pause_prompt">You paused this task. Check the destination for actions already performed, acknowledge this request and explicitly approve resumption or stop.</string>
+    <string name="worker_security_prompt">A protected, verification, advertising, gambling or financial screen may be present. The worker stopped before the next action. Complete permitted input manually in the destination, or stop. Never put passwords, PINs or codes in Chat.</string>
+    <string name="worker_sensitive_prompt">This click label may submit information, accept terms or trigger a sensitive action. Hash3 will not click it automatically. Stop this task and create a sequence with an explicit Manual input step if appropriate; acknowledgement alone does not skip this click.</string>
+    <string name="worker_target_prompt">The selected destination is not visible or cannot be read safely. Open the destination manually and review it. Hash3 does not act in other apps or substitute a shared browser session.</string>
+    <string name="worker_action_prompt">The exact action could not be dispatched unambiguously. Review the destination. A missing or duplicated label, unsupported action or ambiguous scroll area requires your input; no coordinate guess was used.</string>
+    <string name="worker_interrupted_prompt">The worker was interrupted. Check the destination for actions that may already have happened. Acknowledge and explicitly approve retry only if safe, or stop. Never enter passwords or verification codes in Chat.</string>
+    <string name="worker_execution_note">Success means Android accepted the click, scroll or Back action, a wait elapsed, or you acknowledged a Manual input step. It does not prove a website accepted a submission or that any survey, claim, mining operation or financial outcome succeeded. Actions already dispatched cannot be rolled back. Security detection is conservative and may miss checks; secrets must always be entered manually.</string>
+    <string name="worker_delete_title">Delete task and history?</string>
+    <string name="worker_delete_body">Remove this inactive task, its steps, questions and local history? Destination app and browser data are not changed.</string>
+    <string-array name="worker_actions">
+        <item>Click exact visible label</item>
+        <item>Scroll forward</item>
+        <item>Scroll backward</item>
+        <item>Android Back</item>
+        <item>Wait</item>
+        <item>Manual input</item>
+    </string-array>
+</resources>

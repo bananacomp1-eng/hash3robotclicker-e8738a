@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="worker_consent_revoked_prompt">Screen-reading consent was revoked. No further action will be started. Review the destination for actions already dispatched, then stop this task or restore consent before explicitly resuming.</string>
+    <string name="worker_locked_prompt">The device is locked. Unlock it yourself and review the destination before acknowledging and explicitly resuming. Hash3 cannot bypass your device lock.</string>
+</resources>
