@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_screen_title">AI Worker Chat</string>
+    <string name="chat_screen_subtitle">Inquiries, CAPTCHAs &amp; Action Approvals</string>
+    <string name="chat_filter_all">All Inquiries</string>
+    <string name="chat_filter_pending">Needs Action (%1$d)</string>
+    <string name="chat_filter_resolved">Resolved</string>
+    <string name="chat_empty_title">No inquiries at the moment</string>
+    <string name="chat_empty_desc">When the worker encounters a CAPTCHA, OTP/2FA screen, ad verification, or needs clarification before executing, its questions and pause alerts will appear here in real time.</string>
+    <string name="chat_worker_sender">Hash3 AI Agent</string>
+    <string name="chat_user_sender">You</string>
+    <string name="chat_reason_security">Security / CAPTCHA Check</string>
+    <string name="chat_reason_manual">Manual Input Needed</string>
+    <string name="chat_reason_user">User Paused</string>
+    <string name="chat_reason_interrupted">Execution Interrupted</string>
+    <string name="chat_reason_target">Target Window Unavailable</string>
+    <string name="chat_status_pending">Awaiting Your Input</string>
+    <string name="chat_status_completed">Resolved &amp; Completed</string>
+    <string name="chat_status_dismissed">Dismissed</string>
+    <string name="chat_btn_open_target">Open Target App</string>
+    <string name="chat_btn_acknowledge">I Completed It</string>
+    <string name="chat_btn_resume">Resume Task</string>
+    <string name="chat_btn_cancel_task">Stop Task</string>
+    <string name="chat_input_hint">Type your instruction or clarification...</string>
+    <string name="chat_input_send">Send</string>
+    <string name="chat_security_banner">Security Notice: Never type passwords, PINs, or banking credentials here. Complete authentication directly in the target app.</string>
+    <string name="chat_prompt_acknowledged">Inquiry marked resolved. You can now resume the task.</string>
+    <string name="chat_task_resumed">Task resumed in execution queue.</string>
+    <string name="chat_task_stopped">Task cancelled by user.</string>
+    <string name="chat_target_not_found">Target application or profile not found.</string>
+</resources>

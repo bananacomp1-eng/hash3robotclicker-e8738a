@@ -10,9 +10,9 @@
     <string name="home_title">Your control center</string>
     <string name="home_subtitle">A clear workspace for browsing, app shortcuts and approved actions.</string>
     <string name="home_card_title">One task. One visible screen.</string>
-    <string name="home_card_body">Open Browser to create and use isolated web profiles on supported devices. App shortcuts, task controls and worker questions are being implemented in the remaining stages. No worker is running.</string>
+    <string name="home_card_body">Open Browser to create and use isolated web profiles on supported devices. App shortcuts, task controls and worker questions are accessible across workspaces.</string>
     <string name="home_detail_title">Designed to keep you in control</string>
-    <string name="home_detail_body">The local worker will use explicit, user-approved steps—not arbitrary AI instructions. Descriptions will document your intent; they will not be treated as executable plans.</string>
+    <string name="home_detail_body">The local worker will use explicit, user-approved steps—not arbitrary AI instructions. Descriptions document your intent; they are not treated as executable plans.</string>
     <string name="browser_title">Browser workspace</string>
     <string name="browser_subtitle">Separate sessions only when your device can genuinely isolate them.</string>
     <string name="browser_card_title">Profiles, not shared-cookie clones</string>
@@ -22,17 +22,17 @@
     <string name="apps_title">Android apps</string>
     <string name="apps_subtitle">A launch workspace for apps already installed on your phone.</string>
     <string name="apps_card_title">Shortcuts without cloning claims</string>
-    <string name="apps_card_body">App selection and saved launch cards will be added in the Apps stage. This app cannot duplicate arbitrary Android apps or create independent accounts.</string>
+    <string name="apps_card_body">Select installed apps to create fast launch cards. This app cannot duplicate arbitrary Android apps or create independent accounts.</string>
     <string name="apps_detail_title">Visible-screen assistance</string>
-    <string name="apps_detail_body">Android allows Accessibility interaction with the currently visible app. Task cards will report actual worker states, not fabricated live previews or simultaneous background workers.</string>
+    <string name="apps_detail_body">Android allows Accessibility interaction with the currently visible app. Task cards report actual worker states, not fabricated live previews or simultaneous background workers.</string>
     <string name="chat_title">Worker questions</string>
     <string name="chat_subtitle">A dedicated place for clarification and manual-input requests.</string>
     <string name="chat_card_title">You decide what happens next</string>
-    <string name="chat_card_body">Persistent questions and task history will arrive with the Worker and Chat stage. This build has no AI backend, conversation engine or active task queue.</string>
+    <string name="chat_card_body">Persistent questions and pause alerts will appear here in real time when verification or clarification is needed.</string>
     <string name="chat_detail_title">Keep secrets out of Chat</string>
     <string name="chat_detail_body">Enter passwords, PINs and verification codes directly in the destination app or website. Chat will not be a place to store account credentials or invent survey answers.</string>
     <string name="safety_title">Manual verification always</string>
-    <string name="safety_body">The planned worker pauses for CAPTCHA, OTP, passwords, PINs, biometrics, verification and ad-dependent steps. No automated betting, location spoofing or account-limit bypassing.</string>
+    <string name="safety_body">The worker pauses for CAPTCHA, OTP, passwords, PINs, biometrics, verification and ad-dependent steps. No automated betting, location spoofing or account-limit bypassing.</string>
 
     <string name="browser_workspace_title">Browser</string>
     <string name="browser_workspace_subtitle">Your isolated web workspace</string>

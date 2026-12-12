@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -16,6 +19,7 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@style/Theme.Hash3">
+        <activity android:name=".ChatActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".WorkerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AppsWorkspaceActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".BrowserWorkspaceActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />

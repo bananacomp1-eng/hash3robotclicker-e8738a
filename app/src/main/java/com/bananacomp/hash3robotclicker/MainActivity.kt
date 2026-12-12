@@ -51,6 +51,10 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(this, AppsWorkspaceActivity::class.java))
                     false
                 }
+                R.id.navigation_chat -> {
+                    startActivity(Intent(this, ChatActivity::class.java))
+                    false
+                }
                 else -> {
                     destination = item.itemId
                     render()
@@ -58,9 +62,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-        navigation.selectedItemId = savedInstanceState?.getInt("destination")?.takeIf {
-            it == R.id.navigation_home || it == R.id.navigation_chat
-        } ?: R.id.navigation_home
+        destination = R.id.navigation_home
         observeDashboard()
     }
 
@@ -106,42 +108,69 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun workerButton(chat: Boolean) {
-        content.addView(MaterialButton(this).apply {
-            setText(if (chat) R.string.worker_open_chat else R.string.worker_open)
-            minHeight = dp(56)
-            setIconResource(if (chat) R.drawable.ic_chat else R.drawable.ic_robot)
-            setOnClickListener { openWorker(chat) }
-        })
+    private fun quickActionButtons() {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        val workerBtn = MaterialButton(this).apply {
+            layoutParams = LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginEnd = dp(8) }
+            setText(R.string.worker_open)
+            setIconResource(R.drawable.ic_robot)
+            setOnClickListener { openWorker(false) }
+        }
+        val chatBtn = MaterialButton(this).apply {
+            layoutParams = LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(8) }
+            setText(R.string.worker_open_chat)
+            setIconResource(R.drawable.ic_chat)
+            setOnClickListener { openWorker(true) }
+        }
+        row.addView(workerBtn)
+        row.addView(chatBtn)
+        content.addView(row)
     }
 
     private fun render() {
         if (!::content.isInitialized) return
-        val chat = destination == R.id.navigation_chat
-        findViewById<TextView>(R.id.section_title).setText(if (chat) R.string.chat_title else R.string.home_title)
-        findViewById<TextView>(R.id.section_subtitle).setText(if (chat) R.string.dashboard_chat_intro else R.string.dashboard_intro)
+        findViewById<TextView>(R.id.section_title).setText(R.string.home_title)
+        findViewById<TextView>(R.id.section_subtitle).setText(R.string.dashboard_intro)
         findViewById<View>(R.id.dashboard_loading).isVisible = !loaded && !loadFailed
         findViewById<View>(R.id.dashboard_error).isVisible = loadFailed
         content.removeAllViews()
         if (!loaded || loadFailed) return
-        workerButton(chat)
-        if (chat) {
-            note(getString(R.string.dashboard_chat_stage))
-            val requests = tasks.flatMap { detail -> detail.unansweredQuestions.map { detail.task to it } }
-            if (requests.isEmpty()) note(getString(R.string.dashboard_no_questions))
-            requests.forEach { (task, question) ->
-                WorkspaceUi.card(this, content, task.title, question.prompt, getString(R.string.workspace_needs_review), R.drawable.ic_chat, getString(R.string.worker_review)) { openWorker(true, task.id) }
-            }
-            return
-        }
+
+        quickActionButtons()
         note(getString(R.string.dashboard_summary, profiles.size, shortcuts.size, tasks.count { it.task.state == TaskState.RUNNING }))
+
+        val pendingQuestions = tasks.flatMap { detail -> detail.unansweredQuestions.map { detail.task to it } }
+        if (pendingQuestions.isNotEmpty()) {
+            heading(getString(R.string.chat_title))
+            pendingQuestions.forEach { (task, question) ->
+                WorkspaceUi.card(
+                    this,
+                    content,
+                    task.title,
+                    question.prompt,
+                    getString(R.string.workspace_needs_review),
+                    R.drawable.ic_chat,
+                    getString(R.string.worker_review)
+                ) { openWorker(true, task.id) }
+            }
+        }
+
         heading(getString(R.string.dashboard_tasks))
         if (tasks.isEmpty()) note(getString(R.string.dashboard_tasks_empty))
         tasks.forEach { detail ->
             val task = detail.task
-            val card = WorkspaceUi.card(this, content, task.title,
+            val card = WorkspaceUi.card(
+                this,
+                content,
+                task.title,
                 getString(R.string.dashboard_task_body, task.targetLabel, detail.completedSteps, detail.steps.size),
-                task.state.name.replace('_', ' '), R.drawable.ic_robot, getString(R.string.workspace_details)) { openWorker(false, task.id) }
+                task.state.name.replace('_', ' '),
+                R.drawable.ic_robot,
+                getString(R.string.workspace_details)
+            ) { openWorker(false, task.id) }
             val color = when (task.state) {
                 TaskState.SUCCEEDED -> R.color.success
                 TaskState.FAILED -> R.color.error
@@ -150,24 +179,47 @@ class MainActivity : AppCompatActivity() {
             }
             card.findViewById<TextView>(R.id.workspace_card_status).setTextColor(ContextCompat.getColor(this, color))
         }
+
         heading(getString(R.string.profile_library_title))
         if (profiles.isEmpty()) note(getString(R.string.dashboard_profiles_empty))
         profiles.forEach { profile ->
-            WorkspaceUi.card(this, content, profile.name, profile.homeUrl, getString(R.string.workspace_saved_profile), R.drawable.ic_browser, getString(R.string.browser_open)) {
+            WorkspaceUi.card(
+                this,
+                content,
+                profile.name,
+                profile.homeUrl,
+                getString(R.string.workspace_saved_profile),
+                R.drawable.ic_browser,
+                getString(R.string.browser_open)
+            ) {
                 startActivity(Intent(this, BrowserWorkspaceActivity::class.java).putExtra(BrowserWorkspaceActivity.EXTRA_PROFILE_ID, profile.id))
             }
         }
+
         heading(getString(R.string.apps_title))
         if (shortcuts.isEmpty()) note(getString(R.string.dashboard_apps_empty))
         shortcuts.forEach { shortcut ->
-            WorkspaceUi.card(this, content, shortcut.label, shortcut.packageName, getString(R.string.workspace_shortcut_status), R.drawable.ic_apps, getString(R.string.browser_open)) { WorkspaceUi.launch(this, root, shortcut) }
+            WorkspaceUi.card(
+                this,
+                content,
+                shortcut.label,
+                shortcut.packageName,
+                getString(R.string.workspace_shortcut_status),
+                R.drawable.ic_apps,
+                getString(R.string.browser_open)
+            ) { WorkspaceUi.launch(this, root, shortcut) }
         }
+
         heading(getString(R.string.safety_title))
         note(getString(R.string.workspace_scope_note))
     }
 
     private fun openWorker(chat: Boolean, taskId: String? = null) {
-        startActivity(Intent(this, WorkerActivity::class.java).putExtra(WorkerActivity.EXTRA_CHAT, chat).putExtra(WorkerActivity.EXTRA_TASK_ID, taskId))
+        if (chat) {
+            startActivity(Intent(this, ChatActivity::class.java))
+        } else {
+            startActivity(Intent(this, WorkerActivity::class.java).putExtra(WorkerActivity.EXTRA_CHAT, false).putExtra(WorkerActivity.EXTRA_TASK_ID, taskId))
+        }
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
